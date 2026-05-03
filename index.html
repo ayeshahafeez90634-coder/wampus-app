@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator Assignment</title>
+    <style>
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .calculator {
+            background-color: #222;
+            width: 300px;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        #display {
+            color: white;
+            font-size: 55px;
+            text-align: left;
+            margin-bottom: 20px;
+            padding: 10px;
+            height: 65px;
+            overflow: hidden;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: none;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        .btn-orange { background-color: #ff9500; }
+        .btn-grey { background-color: #444; }
+
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div id="display">0</div>
+        
+        <div class="btn-grid">
+            <button class="btn-orange" onclick="clearDisplay()">C</button>
+            <button class="btn-grey" onclick="press('7')">7</button>
+            <button class="btn-grey" onclick="press('8')">8</button>
+            <button class="btn-grey" onclick="press('9')">9</button>
+
+            <button class="btn-orange" onclick="press('+')">+</button>
+            <button class="btn-grey" onclick="press('4')">4</button>
+            <button class="btn-grey" onclick="press('5')">5</button>
+            <button class="btn-grey" onclick="press('6')">6</button>
+
+            <button class="btn-orange" onclick="press('-')">-</button>
+            <button class="btn-grey" onclick="press('1')">1</button>
+            <button class="btn-grey" onclick="press('2')">2</button>
+            <button class="btn-grey" onclick="press('3')">3</button>
+
+            <button class="btn-orange" onclick="press('*')">*</button>
+            <button class="btn-grey" onclick="press('0')">0</button>
+            <button class="btn-grey" onclick="press('.')">.</button>
+            <button class="btn-grey" onclick="calculate()">=</button>
+
+            <button class="btn-orange" onclick="press('/')">/</button>
+        </div>
+    </div>
+
+    <script>
+        let screen = document.getElementById('display');
+        let currentText = "0";
+
+        function press(val) {
+            if (currentText === "0" && val !== ".") {
+                currentText = val;
+            } else {
+                currentText += val;
+            }
+            screen.innerText = currentText;
+        }
+
+        function clearDisplay() {
+            currentText = "0";
+            screen.innerText = currentText;
+        }
+
+        function calculate() {
+            try {
+                currentText = eval(currentText).toString();
+                screen.innerText = currentText;
+            } catch (err) {
+                screen.innerText = "Error";
+                currentText = "0";
+            }
+        }
+    </script>
+</body>
+</html>
